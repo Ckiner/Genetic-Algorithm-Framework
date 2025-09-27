@@ -13,8 +13,8 @@ terminations = [Termination.MaxEpochTermination, Termination.MixedTermination]
 
 RAND_SEED = 100,
 POPULATION_SIZE = 500
-MUT_PROB = 0.3
-GENE_MUT_PROB = .15
+MUT_PROB = 0.4
+GENE_MUT_PROB = .2
 MUT_STRENGTH = 2
 SELECTION_PERCENT = .25
 PATH = "Output_Data\\"
