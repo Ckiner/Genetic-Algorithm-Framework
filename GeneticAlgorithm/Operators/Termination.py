@@ -2,7 +2,7 @@ from GeneticAlgorithm.GeneticAlgorithm import GeneticAlgorithm
 import numpy as np
 
 class MaxEpochTermination:
-    MAX_EPOCH = 500
+    MAX_EPOCH = 1000
     description = f"After {MAX_EPOCH} epochs"
 
     def run(algorithm: GeneticAlgorithm):
