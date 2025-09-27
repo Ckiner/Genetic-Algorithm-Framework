@@ -65,12 +65,12 @@ class GridInitialization:
                     population.extend(new_solutions)
         
         algorithm.state_data["population"] = np.array(
-            np.array(arr) for arr in population
+            list(np.array(arr) for arr in population)
         )
                     
 
     
-    def get_dimensions(dimensions, pop_size) -> iter:
+    def get_dimensions(dimensions, pop_size):
         # Calculate volume of rectangular prism in dim-dimensional space needed to fit population
         nth_root = np.ceil(np.power(pop_size, 1/float(dimensions)))
         grid_dimensions = np.array([nth_root for _ in range(dimensions)])

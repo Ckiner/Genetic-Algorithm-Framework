@@ -53,6 +53,7 @@ funcs = [
 for func, name, constraints in funcs:
     lines = []
     for alg in algs:
+        print(f"Running GA{alg.config['algorithm_id']} on {name} function")
         if constraints is not None:
             alg.config["solution_constraints"] = constraints
         else:
@@ -70,7 +71,7 @@ for func, name, constraints in funcs:
                 line = f"{stats['max_fitness']},{stats['min_fitness']},{stats['mean_fitness']},{stats['std_dev']}\n"
                 file.write(line)
         
-        final_line = f"{alg.config["algorithm_id"]}," + line
+        final_line = f"{alg.config['algorithm_id']}," + line
         lines.append(final_line)
         alg.reset_state()
     
