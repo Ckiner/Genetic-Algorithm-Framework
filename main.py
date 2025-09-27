@@ -17,6 +17,7 @@ MUT_PROB = 0.3
 GENE_MUT_PROB = .15
 MUT_STRENGTH = 2
 SELECTION_PERCENT = .25
+PATH = "Output_Data\\"
 
 # Build all 48 algorithms
 builder = GABuilder(
@@ -64,7 +65,7 @@ for func, name, constraints in funcs:
         # Output results
         file_name = f"{name}_{alg.config['algorithm_id']}.csv"
 
-        with open(file_name, "w+") as file:
+        with open(PATH + file_name, "w+") as file:
             file.write("max,min,mean,std\n")
 
             for stats in alg.state_data["stats"]:
@@ -75,6 +76,6 @@ for func, name, constraints in funcs:
         lines.append(final_line)
         alg.reset_state()
     
-    with open(f"{name}_results.csv", "a+") as file:
+    with open(PATH + f"{name}_results.csv", "a+") as file:
         file.write("alg_id,max,min,mean,std\n")
         file.writelines(lines)

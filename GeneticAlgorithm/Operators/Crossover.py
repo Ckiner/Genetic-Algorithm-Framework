@@ -2,25 +2,7 @@ from GeneticAlgorithm.GeneticAlgorithm import GeneticAlgorithm
 import numpy as np
 
 def sample_parents(parent_count):
-    parent1_idx = int(np.random.uniform(0, parent_count))  # -1 prevents the entire chromosome being crossed-over, which is useless
-    if parent1_idx == 0:
-        parent2_idx = int(np.random.uniform(1, parent_count))  # P(X=x) = 1/(N-1)
-    elif parent1_idx == parent_count - 1:
-        parent2_idx = int(np.random.uniform(0, parent_count - 1))  # P(X=x) = 1/(N-1)
-    else:
-        option1 = int(np.random.uniform(0, parent1_idx))  # Probability of 1/(parent1_idx)
-        option2 = int(np.random.uniform(parent1_idx, parent_count))  # Probability of 1/(N-parent1_idx-1)
-        random_val = np.random.uniform(0, 1)
-
-        if random_val < (parent1_idx / (parent_count - 1)):
-            parent2_idx = option1  # Probability of option1 * parent1_idx / (N-1) = 1/(N-1)
-        else:
-            parent2_idx = option2  # Probability of option2 *  (1 - (parent1_idx / (N-1))) = 1/(N-1)
-    
-    return parent1_idx, parent2_idx
-
-def enforceConstraints(lower, upper):
-    pass
+    tuple(np.random.choice(parent_count, size=2, replace=False))
 
 class TwoPointCrossover:
     description = "Two-Point Crossover"
