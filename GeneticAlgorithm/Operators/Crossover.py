@@ -2,7 +2,7 @@ from GeneticAlgorithm.GeneticAlgorithm import GeneticAlgorithm
 import numpy as np
 
 def sample_parents(parent_count):
-    tuple(np.random.choice(parent_count, size=2, replace=False))
+    return tuple(np.random.choice(parent_count, size=2, replace=False))
 
 class TwoPointCrossover:
     description = "Two-Point Crossover"
