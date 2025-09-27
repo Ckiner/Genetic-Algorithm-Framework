@@ -35,11 +35,11 @@ class GeneticAlgorithm:
     def get_description(self):
         return (
             f"GA{self.config["algorithm_id"]}\n"
-            f"\tInitialization: {self.config["initialization"].description}",
-            f"\tTermination: {self.config["termination"].description}",
-            f"\tSelection: {self.config["selection"].description}",
-            f"\tCrossover: {self.config["crossover"].description}",
-            f"\tMutation: {self.config["mutation"].description}",
+            f"\tInitialization: {self.config["initialization"].description}\n",
+            f"\tTermination: {self.config["termination"].description}\n",
+            f"\tSelection: {self.config["selection"].description}\n",
+            f"\tCrossover: {self.config["crossover"].description}\n",
+            f"\tMutation: {self.config["mutation"].description}\n",
             )
 
     def evaluate(self, function):

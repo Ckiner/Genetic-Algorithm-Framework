@@ -1,6 +1,9 @@
 from GeneticAlgorithm.GeneticAlgorithm import GeneticAlgorithm
 from GeneticAlgorithm.GABuilder import GABuilder
 from GeneticAlgorithm.Operators import Initialization, Selection, Crossover, Mutation, Termination
+import Functions
+import numpy as np
+
 
 inits = [Initialization.RandomInitialization, Initialization.GridInitialization]
 selections = [Selection.RankSelection, Selection.ProportionalSelection]
@@ -33,9 +36,44 @@ builder = GABuilder(
 algs = builder.get_algorithms()
 print(f"Generated {len(algs)} algorithms")
 
-def print_description(desc):
-    for item in desc:
-        print(item)
+def create_appendix(algorithms):
+    with open("appendix.txt", "w+") as file:
+        for alg in algorithms:
+            file.writelines(alg.get_description())
 
-for alg in algs:
-    print_description(alg.get_description())
+create_appendix(algs)
+
+funcs = [
+    (Functions.RastriginFunction, "Rastrigin", (-5.12, 5.12)),
+    (Functions.SphereFunction, "Sphere", None),
+    (Functions.RosenbrockFunction, "Rosenbrock", None)
+]
+
+
+for func, name, constraints in funcs:
+    lines = []
+    for alg in algs:
+        if constraints is not None:
+            alg.config["solution_constraints"] = constraints
+        else:
+            alg.config["solution_constraints"] = (-1e6, 1e6)
+
+        alg.run(func)
+
+        # Output results
+        file_name = f"output/{name}_{alg.config['algorithm_id']}.csv"
+
+        with open(file_name, "w+") as file:
+            file.write("max,min,mean,std\n")
+
+            for stats in alg.state_data["stats"]:
+                line = f"{stats['max_fitness']},{stats['min_fitness']},{stats['mean_fitness']},{stats['std_dev']}\n"
+                file.write(line)
+        
+        final_line = f"{alg.config["algorithm_id"]}," + line
+        lines.append(final_line)
+        alg.reset_state()
+    
+    with open(f"{name}_results.csv", "a+") as file:
+        file.write("alg_id,max,min,mean,std\n")
+        file.writelines(lines)
