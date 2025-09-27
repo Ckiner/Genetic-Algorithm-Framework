@@ -31,14 +31,15 @@ builder = GABuilder(
     mut_prob=MUT_PROB,
     gene_mut_prob=GENE_MUT_PROB,
     mut_strength=MUT_STRENGTH,
-    selection_percent=SELECTION_PERCENT
+    selection_percent=SELECTION_PERCENT,
+    dim=2
 )
 
 algs = builder.get_algorithms()
 print(f"Generated {len(algs)} algorithms")
 
 def create_appendix(algorithms):
-    with open("appendix.txt", "w+") as file:
+    with open(PATH + "appendix.txt", "w+") as file:
         for alg in algorithms:
             file.writelines(alg.get_description())
 
