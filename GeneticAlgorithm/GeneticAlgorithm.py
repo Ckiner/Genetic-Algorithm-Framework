@@ -20,6 +20,7 @@ class GeneticAlgorithm:
             self.config["mutation"].run(self)
 
             self.state_data["stats"].append(self.get_current_stats())  # Record the stats for this generation
+            self.state_data["eval_results"] = []
             self.state_data["time_step"] += 1
 
     def get_current_stats(self):
