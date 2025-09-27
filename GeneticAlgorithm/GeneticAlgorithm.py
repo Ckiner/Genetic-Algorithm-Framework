@@ -44,6 +44,7 @@ class GeneticAlgorithm:
     def evaluate(self, function):
         for x in self.state_data["population"]:
             self.state_data["eval_results"].append(function(x))
+            self.state_data["eval_results"] = np.array(self.state_data["eval_results"])
     
     def reset_state(self):
         # Memory protection

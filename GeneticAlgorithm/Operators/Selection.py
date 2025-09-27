@@ -4,19 +4,20 @@ import numpy as np
 class ProportionalSelection:
     description = "Proportional Selection"
 
+    # Modified to prefer minimums
     def run(algorithm: GeneticAlgorithm):
         np.random.seed(algorithm.config.get('rand_seed'))
         SELECTION_PERCENTAGE = algorithm.config.get("selection_percent")
         parents = []
-        total_fitness = np.sum(algorithm.state_data["eval_results"])
+        max_cost = np.max(algorithm.state_data["eval_results"])
+        inverted_results = max_cost - algorithm.state_data["eval_results"]
+        total_fitness = np.sum(inverted_results)
 
         # Build Roulette wheel
-        roulette_interval_right_edges = []
-        running_sum = 0
-
-        for i in range(algorithm.config.get("population_size")):
-            running_sum += algorithm.state_data["eval_results"][i]
-            roulette_interval_right_edges.append(running_sum / float(total_fitness))
+        if total_fitness == 0:
+            roulette_interval_right_edges = np.cumsum(np.array([1/algorithm.config.get("population_size") for _ in range(algorithm.config.get("population_size"))]))
+        else:
+            roulette_interval_right_edges = np.cumsum(inverted_results) / total_fitness
 
         number_of_selections = int(SELECTION_PERCENTAGE * algorithm.config.get("population_size"))
 
@@ -40,5 +41,5 @@ class RankSelection:
         indices.sort(key=lambda i: algorithm.state_data["eval_results"][i])
 
         number_of_selections = int(SELECTION_PERCENTAGE * algorithm.config.get("population_size"))
-        parents = [algorithm.state_data["population"][i] for i in indices[algorithm.config.get("population_size") - number_of_selections : ]]  # choose the highest ranking 'number_of_selection' indices
+        parents = [algorithm.state_data["population"][i] for i in indices[:number_of_selections]]  # choose the highest ranking 'number_of_selection' indices
         algorithm.state_data["population"] = np.array(parents)
