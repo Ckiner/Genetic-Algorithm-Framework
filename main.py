@@ -61,7 +61,7 @@ for func, name, constraints in funcs:
         alg.run(func)
 
         # Output results
-        file_name = f"output/{name}_{alg.config['algorithm_id']}.csv"
+        file_name = f"{name}_{alg.config['algorithm_id']}.csv"
 
         with open(file_name, "w+") as file:
             file.write("max,min,mean,std\n")
